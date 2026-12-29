@@ -174,7 +174,11 @@ main{margin-top:-38px}
 .experience.ready #wheel{cursor:pointer;touch-action:manipulation}
 .pointer{transform:translateX(-50%) rotate(var(--pointer-angle,0deg));transform-origin:50% 20%}
 </style>
-</head>
+<style>@font-face{font-family:Dongle;src:url(light.woff);font-weight:300;font-display:swap}
+body,body :is(p,a,label,span,button,input,strong,li,small,div,footer){font-family:Dongle,sans-serif!important;font-weight:300!important}
+body :is(p,label,input,.primary-button,.secondary-button,.subtitle,.wheel-description,.wheel-hint,.consent,.message,.privacy,.brand-link,.brand-sub,.hero-kicker,.eyebrow,.result-overline,.rule-grid div,footer,footer a){font-size:25px!important;line-height:1.06!important;letter-spacing:normal!important}
+body :is(h1,h2,h3,h4,.brand-name,summary),body :is(h1,h2,h3,h4) span{font-family:PhuduCustom,sans-serif!important;font-weight:700!important}
+body .wheel-spin-button{font-size:26px!important}body .consent input{flex-shrink:0}</style></head>
 <body>
   <header class="topbar">
     <div class="topbar-inner">
