@@ -1,0 +1,64 @@
+<!doctype html><html lang="vi"><script>if(self!==top&&!location.hash)location.replace("../vong-quay.html")</script><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Blue Moon Hạ Long • Restaurant, Coffee & Events</title>
+<style>
+@font-face{font-family:Phudu;src:url(../Phudu.ttf);font-weight:300 900;font-display:swap}
+*{box-sizing:border-box}body{margin:0;color:#14263e;background:#fffdf7;font:450 17px/1.6 Phudu,sans-serif}a{color:inherit;text-decoration:none}a:hover{text-decoration:underline}nav,section,footer{padding:64px 6vw}nav,section{display:flex;justify-content:space-between;align-items:center;gap:4vw}nav{padding-block:12px;font-weight:650;gap:16px}nav img{width:96px;margin-right:auto}header{position:relative;background:#14263e;color:white}header img{width:100%;display:block}article{position:absolute;bottom:0;width:100%;padding:10vw 6vw 3vw;background:linear-gradient(transparent,#081e39ed)}h1,h2,h3{line-height:1.08;margin:14px 0;font-weight:760}h1{font-size:clamp(42px,6vw,110px)}h2{font-size:clamp(36px,4vw,72px)}h3{font-size:28px}small{letter-spacing:.12em;font-size:14px;color:#855b21;font-weight:650}article small,footer small,#offers small{color:#ffda94}p{max-width:520px}section{border-bottom:1px solid #ceb78d}section>div{flex:1}#cafe{background:#fff5df}#cafe a:last-child.preview{flex:1.7}#cafe img{width:100%;display:block;box-shadow:0 12px 32px #14263e26;cursor:zoom-in}.btn{display:inline-block;padding:12px 22px;border-radius:32px;background:#14263e;color:white;font-weight:650}summary{cursor:pointer;font-size:23px;font-weight:650;padding:16px 0}details{border-bottom:1px solid #c9a66b}i{font-style:normal}#offers,footer{background:#14263e;color:white}#offers .btn,footer .btn{background:#ffe0a5;color:#14263e}footer{padding-block:36px}footer h2{font-size:30px}
+@media(max-width:900px){nav{display:grid;grid-template-columns:auto 1fr 1fr;gap:8px;font-size:15px;padding:12px 3vw;text-align:center}nav img{width:72px;grid-row:span 2}nav a:first-of-type{display:none}nav .btn{padding:5px}article{position:static;padding:24px 6vw}section{display:block;padding-block:36px}section>div+div,.preview{display:block;margin-top:26px}small{font-size:12px}}
+</style>
+<style>
+@font-face{font-family:Dongle;src:url(../Dongle.woff);font-weight:700;font-display:swap}
+body{background:white;color:#102e43}
+nav{display:flex;position:sticky;top:0;z-index:10;background:white;box-shadow:0 1px 10px #102e4314;padding:10px 5vw;gap:3vw}
+nav a:first-child{display:block;margin-right:auto}nav img{display:block;width:84px}
+nav button{border:none;color:inherit;font:inherit;cursor:pointer;background:none;padding:8px}
+nav button span{color:#997538}nav .group{position:relative}
+.sub{position:absolute;top:100%;right:0;background:white;padding:10px 18px;border-top:3px solid #c7a66a;box-shadow:0 12px 24px #102e4326;width:245px;text-align:left}
+.sub a,section summary,article a,section .btn,footer .btn{font:700 30px/1.05 Dongle,Arial,sans-serif}
+.sub a{display:block;padding:9px 0 4px;color:#1d5870}
+.sub a+a{border-top:1px solid #e8ddc7}
+section .btn,footer .btn{padding:12px 24px 6px}
+section,header,footer,[id]{scroll-margin-top:98px}
+header{background:#102e43}article{background:linear-gradient(transparent,#102e43ed);padding:9vw 6vw 3vw}
+article a{color:#ffe3aa}#about{background:#102e43;color:white}#about small,#about a{color:#eed29d}
+#about p{max-width:620px;line-height:1.85}#about strong{color:#f6d896}
+#offers,footer{background:#102e43}#membership{border-left:1px solid #c7a66a;padding-left:4vw}
+#cafe{background:#f6f1e8}#check-in summary{color:#1d5870}
+#toggle{display:none}
+@media(min-width:901px){header img{max-height:80svh;object-fit:cover;object-position:center 66%}}
+@media(max-width:900px){
+nav{flex-wrap:wrap;gap:0;text-align:left}nav img{width:72px}#toggle{display:block}
+nav>a:not(:first-child),nav>.group{display:none}
+nav.expanded>a:not(:first-child),nav.expanded>.group{display:block;width:100%;padding:10px 0;border-top:1px solid #e8ddc7}
+nav.expanded{max-height:85svh;overflow:auto}
+nav .group button{width:100%;text-align:left;padding:0}
+.sub{position:static;box-shadow:none;border:0;width:100%;padding:6px 12px 0}
+article{position:static;padding:24px 6vw;background:#102e43}
+article h1{font-size:clamp(36px,9.5vw,60px)}
+#about{padding-top:28px;background:white;color:#102e43}#about small,#about a,#about strong{color:#1d5870}
+#membership{padding:28px 0 0;border:0;border-top:1px solid #c7a66a}
+}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+<link rel="stylesheet" href="../viewer.css"><nav aria-label="Điều hướng chính"><a href="#intro"><img src="../logo.webp" alt="Blue Moon"></a><button id="toggle" aria-expanded="false">☰　Danh mục</button>
+<a href="#about">Giới thiệu</a><a href="#flipbook">Menu nhà hàng</a><a href="#cafe">Menu café</a>
+<div class="group"><button aria-expanded="false" aria-controls="guideLinks">Cẩm nang check-in <span>⌄</span></button><div class="sub" id="guideLinks" hidden><a href="#check-in">Cẩm nang check-in</a><a href="#stairs">Góc cầu thang</a><a href="#ship">Bên siêu du thuyền</a><a href="#sunset">Hoàng hôn trên vịnh</a></div></div>
+<div class="group"><button aria-expanded="false" aria-controls="offerLinks">Ưu đãi <span>⌄</span></button><div class="sub" id="offerLinks" hidden><a href="#wheel">Vòng quay may mắn</a><a href="#membership">Vé tháng Membership</a></div></div></nav>
+<header id="intro"><img src="../port.webp" alt="Tòa nhà vàng Blue Moon bên cầu cảng và du thuyền tại Hạ Long"><article><small>Cảng tàu khách Quốc tế Hạ Long</small><h1>Blue Moon Hạ Long</h1><a href="#flipbook">Mở menu nhà hàng ↗</a><a href="#wheel">Vòng quay may mắn ↗</a></article></header>
+<section id="about"><div><small>Giới thiệu</small><h2>Góc nhìn 360°<br>giữa lòng di sản</h2><a href="#map">Đường đến Blue Moon ↗</a></div><div><p>Tọa lạc tại tòa nhà vàng cuối cầu cảng, <strong>Blue Moon là điểm đến độc bản với tầm nhìn Panorama 360° ôm trọn vịnh Hạ Long.</strong> Tổ hợp Nhà hàng – Café – Dịch vụ Check-in hội tụ tinh hoa ẩm thực, không gian thư giãn và những trải nghiệm khác biệt, trở thành một trong những tọa độ check-in hot nhất năm 2026 tại Quảng Ninh.</p></div></section>
+<section id="menu"><div><small>01　/　Restaurant</small><h2>Menu nhà hàng</h2><p>Vuốt ngang để lật trang hoặc chọn số trang. Chạm vào ảnh để phóng to.</p><a class="btn" href="#flipbook">Mở menu 31 trang</a>　<a href="tel:0777736979">Đặt bàn ↗</a></div><a class="cover" href="#flipbook"><img src="../pages/p-01.jpg" loading="lazy" alt="Mở thực đơn Blue Moon"></a></section>
+<section id="cafe"><div><small>02　/　Coffee</small><h2>Menu café</h2><p>Chạm vào ảnh để mở thực đơn. Trên điện thoại, dùng hai ngón tay để phóng to.</p><a class="btn" href="../menu.jpg">Xem ảnh kích thước lớn ↗</a></div><a class="preview" href="../menu.jpg"><img loading="lazy" src="../menu.jpg" alt="Thực đơn đồ uống Blue Moon – The Garden of Flavors"></a></section>
+<section id="check-in"><div><small>THE ART OF CHECK-IN</small><h2>Cẩm nang<br><i>Check-in</i></h2><p>Ba góc chụp bên vịnh cho một buổi chiều ở Blue Moon. Bạn có thể hỏi nhân viên về dịch vụ thuê áo dài và hoa.</p></div><div>
+<details id="stairs" open><summary>01　Cầu thang</summary><p>Đứng trên chiếu nghỉ, xoay nhẹ vai và nhìn về phía biển. Nhờ người chụp đứng thấp hơn vài bậc, giữ máy dọc để đường tay vịn dẫn ánh nhìn về phía bạn.</p></details>
+<details id="ship"><summary>02　Bên siêu du thuyền</summary><p>Khi có tàu cập cảng, hãy thử khung ngang. Đứng lệch sang một bên, để người chụp lùi lại đến khi thấy trọn mũi và đuôi tàu. Giữ đường chân trời ngang và tránh để nó cắt qua mắt.</p></details>
+<details id="sunset"><summary>03　Hoàng hôn trên vịnh</summary><p>Quay nghiêng để nắng viền nhẹ lên tóc. Cầm bó hoa ngang eo, thả lỏng vai và chạm vào khuôn mặt trên màn hình để lấy nét trước khi chụp.</p></details></div></section>
+<section id="offers"><div><small>Ưu đãi Blue Moon</small><h2>Vòng quay may mắn</h2><p>Đăng ký và quay ngay tại đây. Lượt quay và kết quả được lưu trên trình duyệt của bạn.</p><a class="btn" href="#wheel">Quay ngay</a></div><div id="membership"><small>Membership · Vé tháng đồ uống</small><h3>299K / tháng + 9K / lần sử dụng</h3><p>Áp dụng từ <strong>23/12/2026 đến 31/01/2027</strong>.<br><span style="color:#ffe0a5">Không hoàn vé xe.</span></p><a class="btn" href="https://www.facebook.com/BlueMoonHL/">Hỏi về Membership ↗</a></div></section><footer id="map"><small>BLUE MOON HẠ LONG</small><h2>Đường đến Blue Moon</h2><p>Từ Cảng tàu khách Quốc tế Hạ Long, Bãi Cháy, đi dọc cầu cảng tới tòa nhà màu vàng ở cuối cầu.</p><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Blue+Moon+Cảng+tàu+khách+Quốc+tế+Hạ+Long">Mở Google Maps ↗</a><p id="events">Đặt tiệc bên vịnh · <a href="tel:0777736979">0777 736 979</a></p></footer><script>
+const nav=document.querySelector('nav'),toggle=document.querySelector('#toggle'),buttons=nav.querySelectorAll('.group button');
+function closeSubs(){buttons.forEach(b=>{b.nextElementSibling.hidden=true;b.setAttribute('aria-expanded','false')})}
+function closeNav(){closeSubs();nav.classList.remove('expanded');toggle.setAttribute('aria-expanded','false')}
+toggle.onclick=()=>{closeSubs();toggle.setAttribute('aria-expanded',nav.classList.toggle('expanded'))};
+buttons.forEach(b=>b.onclick=()=>{let show=b.nextElementSibling.hidden;closeSubs();b.nextElementSibling.hidden=!show;b.setAttribute('aria-expanded',show)});
+function reveal(id){const el=document.getElementById(id.slice(1));if(el?.matches('details'))el.open=true}
+document.addEventListener('click',e=>{let a=e.target.closest('a');if(a||!nav.contains(e.target))closeNav();if(a)reveal(a.hash)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeNav()});
+window.onhashchange=()=>reveal(location.hash);reveal(location.hash)
+</script><dialog id="flipbook" aria-label="Menu nhà hàng"><div class="bar">Blue Moon · Menu nhà hàng<button>Đóng ×</button></div><div id="panel"><img id="page" alt="Trang thực đơn"></div><div class="bar"><button id="prev">‹ Trước</button><select aria-label="Chọn trang" id="sheet"></select><button id="next">Sau ›</button></div></dialog>
+<dialog id="wheel" aria-label="Vòng quay may mắn"><div class="bar"><a id="external" href="../vong-quay.html" target="_blank" rel="noopener">Mở ở tab riêng ↗</a><button>Đóng ×</button></div><iframe title="Vòng quay may mắn Blue Moon"></iframe></dialog><script src="../alias.js"></script></html>
