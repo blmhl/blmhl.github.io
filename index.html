@@ -24,8 +24,71 @@ document.addEventListener('click',e=>{let a=e.target.closest('a');if(a||!nav.con
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeNav()});
 window.onhashchange=()=>reveal(location.hash);reveal(location.hash)
 </script>
-<style>dialog button,#jump,#jump input,#jump button{font:300 26px/1 Dongle,sans-serif}#jump input{width:72px}</style><dialog id="flipbook" aria-label="Menu nhà hàng"><div class="bar"><a id="fullmenu" href="https://online.flippingbook.com/view/860913262/" target="_blank" rel="noopener">Mở menu ở tab riêng ↗</a><button type="button">Đóng ×</button></div><iframe title="Thực đơn Blue Moon Hạ Long" allow="fullscreen" allowfullscreen></iframe><form id="jump"><label for="number">Đến trang</label><input type="number" id="number" inputmode="numeric" min="1" max="31" required placeholder="1–31"> / 31 <button>Xem</button></form></dialog>
-<dialog id="wheel" aria-label="Vòng quay may mắn"><div class="bar"><a id="external" href="vong-quay.html" target="_blank" rel="noopener">Mở ở tab riêng ↗</a><button>Đóng ×</button></div><iframe title="Vòng quay may mắn Blue Moon"></iframe></dialog><script src="book6.js"></script><style>
+<style>dialog button,#jump,#jump input,#jump button{font:300 26px/1 Dongle,sans-serif}#jump input{width:72px}</style><dialog id="flipbook" aria-label="Menu nhà hàng"><div class="bar"><a id="fullmenu" target="_blank" rel="noopener">Ảnh gốc ↗</a><button type="button">Đóng ×</button></div>
+<div id="panel"><img id="page" draggable="false" alt="Thực đơn Blue Moon"></div>
+<form id="jump"><button id="prev" type="button" aria-label="Trang trước">‹</button><input type="number" aria-label="Đến trang" id="number" inputmode="numeric" min="1" max="31" required> / 31 <button>Xem</button><button id="next" type="button" aria-label="Trang sau">›</button></form>
+<style>
+#flipbook .bar,#flipbook #jump{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:8px 12px;flex:none}
+#flipbook #jump{justify-content:center;padding-bottom:max(8px,env(safe-area-inset-bottom))}
+#flipbook #jump button,#flipbook #number{padding:0 8px;min-width:44px;height:44px;border:none;border-radius:8px}
+#flipbook #number{width:55px;background:white;color:#102e43;text-align:center}
+#flipbook #panel{min-height:0;overscroll-behavior:contain}
+#panel:not(.zoom){touch-action:pan-y pinch-zoom}
+#flipbook #prev,#flipbook #next{font:30px Arial}
+#flipbook{margin:auto}
+</style></dialog>
+<dialog id="wheel" aria-label="Vòng quay may mắn"><div class="bar"><a id="external" href="vong-quay.html" target="_blank" rel="noopener">Mở ở tab riêng ↗</a><button>Đóng ×</button></div><iframe title="Vòng quay may mắn Blue Moon"></iframe></dialog><script>
+(()=>{const book=document.querySelector('#flipbook'),wheel=document.querySelector('#wheel')
+
+const q=id=>document.getElementById(id), panel=q('panel'), page=q('page'), num=q('number')
+let current=1,start
+const url=n=>'pages/p-'+String(n).padStart(2,'0')+'.jpg'
+function turn(n){
+ if(!Number.isInteger(n)||n<1||n>31)return
+ const delta=Math.sign(n-current)
+ current=n
+ num.value=n
+ q('prev').disabled=n===1
+ q('next').disabled=n===31
+ panel.classList.remove('zoom')
+ panel.scrollTo(0,0)
+ q('fullmenu').href=page.src=url(n)
+ page.alt='Thực đơn Blue Moon • Trang '+n+' / 31'
+ page.onload=()=>{
+ if(delta&&page.animate&&!matchMedia('(prefers-reduced-motion: reduce)').matches)
+ page.animate([{transform:'perspective(1200px) rotateY('+(-delta*52)+'deg)',opacity:.4},{transform:'none',opacity:1}],{duration:340,easing:'ease-out'})
+ if(n<31)new Image().src=url(n+1)
+ }
+}
+q('prev').onclick=()=>turn(current-1)
+q('next').onclick=()=>turn(current+1)
+q('jump').onsubmit=e=>{e.preventDefault();turn(num.valueAsNumber);num.blur()}
+num.onfocus=()=>num.select()
+page.onclick=()=>panel.classList.toggle('zoom')
+panel.ontouchstart=e=>{start=e.touches.length===1?e.touches[0]:null}
+panel.ontouchend=e=>{
+ if(!start||panel.classList.contains('zoom'))return
+ const t=e.changedTouches[0],dx=start.clientX-t.clientX
+ if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(start.clientY-t.clientY)*1.4)turn(current+Math.sign(dx))
+ start=null
+}
+book.onkeydown=e=>{if(e.target!==num&&['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();turn(current+(e.key==='ArrowLeft'?-1:1))}}
+function route(){
+ const target=location.hash==='#flipbook'?book:location.hash==='#wheel'?wheel:null
+ for(const d of [book,wheel])if(d.open&&d!==target)d.close()
+ if(!target||target.open)return
+ if(target===book){turn(current)}
+ else {const f=wheel.querySelector('iframe');if(!f.src)f.src=document.querySelector('#external').href}
+ target.showModal()
+}
+for(const d of [book,wheel]){
+ d.querySelector('.bar button').onclick=()=>d.close()
+ d.onclose=()=>{if(location.hash==='#'+d.id){const hash=d===book?'#menu':'#offers';history.replaceState(null,'',hash);document.querySelector(hash).scrollIntoView()}}
+}
+window.addEventListener('hashchange',route)
+route()
+})()
+</script><style>
 header{overflow:hidden}header img{transform-origin:50% 55%}
 nav{transition:box-shadow .25s,background .25s}nav.compact{background:#fffffff2;backdrop-filter:blur(14px);box-shadow:0 4px 24px #102e431c}
 nav img{transition:transform .32s}nav.compact img{transform:scale(.86)}
