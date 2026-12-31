@@ -1,4 +1,10 @@
 <!doctype html>
+<script>(()=>{function moonHoliday(now=Date.now()){
+ const d=new Date(now+7*3600000).toISOString().slice(0,10), md=d.slice(5)
+ return ['01-01','02-14','03-08','04-30','05-01','07-27','09-02','10-20','11-24','12-24','12-25','12-31'].includes(md)||(d.startsWith('2027-')&&[['01-01','01-03'],['02-04','02-10'],['04-16','04-18'],['04-30','05-03'],['09-02','09-05']].some(([a,b])=>md>=a&&md<=b))
+}
+function check(){if(moonHoliday()){document.documentElement.style.visibility='hidden';location.replace('./#membership')}}
+check();setInterval(check,15000);addEventListener('pageshow',check);document.addEventListener('visibilitychange',check)})()</script>
 <html lang="vi">
 <head>
   <meta name="color-scheme" content="only light">
