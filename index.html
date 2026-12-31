@@ -75,14 +75,11 @@ panel.ontouchend=e=>{
  start=null
 }
 book.onkeydown=e=>{if(book.classList.contains('local')&&e.target!==num&&['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();turn(current+(e.key==='ArrowLeft'?-1:1))}}
-const swap=document.createElement('button')
-book.querySelector('.bar button').before(swap)
-swap.onclick=()=>{const local=book.classList.toggle('local');swap.textContent=local?'Về Heyzine':'Bản dự phòng';if(local)turn(current)}
 function route(){
  const target=location.hash==='#flipbook'?book:location.hash==='#wheel'?wheel:null
  for(const d of [book,wheel])if(d.open&&d!==target)d.close()
  if(!target||target.open)return
- if(target===book){book.classList.remove('local');swap.textContent='Bản dự phòng';if(!q('hey').src)q('hey').src=q('heyLink').href}
+ if(target===book){book.classList.remove('local');if(!q('hey').src)q('hey').src=q('heyLink').href}
  else {const f=wheel.querySelector('iframe');if(!f.src)f.src=document.querySelector('#external').href}
  target.showModal()
 }
