@@ -1,4 +1,11 @@
-<!doctype html><html lang="vi"><script>if(self!==top&&!location.hash)location.replace("vong-quay.html")</script><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Blue Moon Hạ Long • Restaurant, Coffee & Events</title>
+<!doctype html><html lang="vi"><script>function moonHoliday(now=Date.now()){
+ const d=new Date(now+7*3600000).toISOString().slice(0,10), md=d.slice(5)
+ return ['01-01','02-14','03-08','04-30','05-01','07-27','09-02','10-20','11-24','12-24','12-25','12-31'].includes(md)||(d.startsWith('2027-')&&[['01-01','01-03'],['02-04','02-10'],['04-16','04-18'],['04-30','05-03'],['09-02','09-05']].some(([a,b])=>md>=a&&md<=b))
+}
+const holidayNow=moonHoliday();document.documentElement.classList.toggle('holiday',holidayNow);
+function refreshHoliday(){if(holidayNow!==moonHoliday())location.reload()}
+setInterval(refreshHoliday,15000);window.addEventListener('pageshow',refreshHoliday);document.addEventListener('visibilitychange',refreshHoliday);
+if(!holidayNow&&self!==top&&!location.hash)location.replace("vong-quay.html")</script><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Blue Moon Hạ Long • Restaurant, Coffee & Events</title>
 
 
 <link rel="stylesheet" href="viewer.css"><link rel="stylesheet" href="coast.css"><nav aria-label="Điều hướng chính"><a href="#intro"><img src="logo.webp" alt="Blue Moon"></a><button id="toggle" aria-expanded="false">☰　Danh mục</button>
@@ -14,7 +21,7 @@
 <details id="stairs" open><summary>01　Cầu thang</summary><p>Đứng trên chiếu nghỉ, xoay nhẹ vai và nhìn về phía biển. Nhờ người chụp đứng thấp hơn vài bậc, giữ máy dọc để đường tay vịn dẫn ánh nhìn về phía bạn.</p></details>
 <details id="ship"><summary>02　Bên siêu du thuyền</summary><p>Khi có tàu cập cảng, hãy thử khung ngang. Đứng lệch sang một bên, để người chụp lùi lại đến khi thấy trọn mũi và đuôi tàu. Giữ đường chân trời ngang và tránh để nó cắt qua mắt.</p></details>
 <details id="sunset"><summary>03　Hoàng hôn trên vịnh</summary><p>Quay nghiêng để nắng viền nhẹ lên tóc. Cầm bó hoa ngang eo, thả lỏng vai và chạm vào khuôn mặt trên màn hình để lấy nét trước khi chụp.</p></details></div></section>
-<section id="offers"><div><small>Ưu đãi Blue Moon</small><h2>Vòng quay may mắn</h2><p>Đăng ký và quay ngay tại đây. Lượt quay và kết quả được lưu trên trình duyệt của bạn.</p><a class="btn" href="#wheel">Quay ngay</a></div><div id="membership"><small>Membership · Vé tháng đồ uống</small><h3>299K / tháng + 9K / lần sử dụng</h3><p>Áp dụng từ <strong>23/12/2026 đến 31/01/2027</strong>.<br><span style="color:#ffe0a5">Không hoàn vé xe.</span></p><a class="btn" href="https://www.facebook.com/BlueMoonHL/">Hỏi về Membership ↗</a></div></section><footer id="map"><small>BLUE MOON HẠ LONG</small><h2>Đường đến Blue Moon</h2><p>Từ Cảng tàu khách Quốc tế Hạ Long, Bãi Cháy, đi dọc cầu cảng tới tòa nhà màu vàng ở cuối cầu.</p><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Blue+Moon+Cảng+tàu+khách+Quốc+tế+Hạ+Long">Mở Google Maps ↗</a><p id="events">Đặt tiệc bên vịnh · <a href="tel:0777736979">0777 736 979</a></p></footer><script>
+<style>.holiday a[href="#wheel"],.holiday #offers>div:first-child{display:none!important}.holiday #offers{grid-template-columns:1fr}#membership{padding:0;min-width:0;width:100%;max-width:630px;margin:auto;text-align:center;scroll-margin-top:105px}#membership a{display:block;text-decoration:none}#membership img{width:100%;height:auto;display:block}#membership h3{margin:0;padding:18px 8px;font-size:clamp(25px,3vw,40px);line-height:1.2}</style><section id="offers"><div><small>Ưu đãi Blue Moon</small><h2>Vòng quay may mắn</h2><p>Đăng ký và quay ngay tại đây. Lượt quay và kết quả được lưu trên trình duyệt của bạn.</p><a class="btn" href="#wheel">Quay ngay</a></div><div id="membership"><a href="https://zaloapp.com/qr/p/xgb9d3y7zs05" aria-label="Membership chỉ 299K / tháng – Nhắn Zalo Blue Moon"><img src="https://mktblmqn-alt.github.io/BlueMoonHalongVongquaymayman/membership.webp?v=7cdab03" alt="Thẻ Membership Blue Moon" width="1536" height="1024" loading="lazy"><h3>Chỉ 299K / tháng</h3></a></div></section><footer id="map"><small>BLUE MOON HẠ LONG</small><h2>Đường đến Blue Moon</h2><p>Từ Cảng tàu khách Quốc tế Hạ Long, Bãi Cháy, đi dọc cầu cảng tới tòa nhà màu vàng ở cuối cầu.</p><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Blue+Moon+Cảng+tàu+khách+Quốc+tế+Hạ+Long">Mở Google Maps ↗</a><p id="events">Đặt tiệc bên vịnh · <a href="tel:0777736979">0777 736 979</a></p></footer><script>
 const nav=document.querySelector('nav'),toggle=document.querySelector('#toggle'),buttons=nav.querySelectorAll('.group button');
 function closeSubs(){buttons.forEach(b=>{b.nextElementSibling.hidden=true;b.setAttribute('aria-expanded','false')})}
 function closeNav(){closeSubs();nav.classList.remove('expanded');toggle.setAttribute('aria-expanded','false')}
@@ -77,6 +84,7 @@ panel.ontouchend=e=>{
 }
 book.onkeydown=e=>{if(book.classList.contains('local')&&e.target!==num&&['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();turn(current+(e.key==='ArrowLeft'?-1:1))}}
 function route(){
+ if(holidayNow&&location.hash==='#wheel'){history.replaceState(null,'','#membership');q('membership').scrollIntoView()}
  const target=location.hash==='#flipbook'?book:location.hash==='#wheel'?wheel:null
  for(const d of [book,wheel])if(d.open&&d!==target)d.close()
  if(!target||target.open)return
