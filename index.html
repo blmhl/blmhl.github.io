@@ -7,7 +7,7 @@
 <div class="group"><button aria-expanded="false" aria-controls="offerLinks">Ưu đãi <span>⌄</span></button><div class="sub" id="offerLinks" hidden><a href="#wheel">Vòng quay may mắn</a><a href="#membership">Vé tháng Membership</a></div></div></nav>
 <header id="intro"><img src="port.webp" alt="Tòa nhà vàng Blue Moon bên cầu cảng và du thuyền tại Hạ Long"><article><small>Cảng tàu khách Quốc tế Hạ Long</small><h1>Blue Moon Hạ Long</h1><a href="#flipbook">Mở menu nhà hàng ↗</a><a href="#wheel">Vòng quay may mắn ↗</a></article></header>
 <section id="about"><div><small>Giới thiệu</small><h2>Góc nhìn 360°<br>giữa lòng di sản</h2><a href="#map">Đường đến Blue Moon ↗</a></div><div><p>Tọa lạc tại tòa nhà vàng cuối cầu cảng, <strong>Blue Moon là điểm đến độc bản với tầm nhìn Panorama 360° ôm trọn vịnh Hạ Long.</strong> Tổ hợp Nhà hàng – Café – Dịch vụ Check-in hội tụ tinh hoa ẩm thực, không gian thư giãn và những trải nghiệm khác biệt, trở thành một trong những tọa độ check-in hot nhất năm 2026 tại Quảng Ninh.</p></div></section>
-<section id="menu"><div><small>01　/　Restaurant</small><h2>Menu nhà hàng</h2><p>Lật từng trang hoặc nhập số trang từ 1 đến 31 để xem ngay mục bạn muốn.</p><a class="btn" href="#flipbook">Mở menu 31 trang</a>　<a href="tel:0777736979">Đặt bàn ↗</a></div><a class="cover" href="#flipbook"><img src="pages/p-01.jpg" loading="lazy" alt="Mở thực đơn Blue Moon"></a></section>
+<section id="menu"><div><small>01　/　Restaurant</small><h2>Menu nhà hàng</h2><p>Lật từng trang để khám phá thực đơn Blue Moon.</p><a class="btn" href="#flipbook">Mở menu 31 trang</a>　<a href="tel:0777736979">Đặt bàn ↗</a></div><a class="cover" href="#flipbook"><img src="pages/p-01.jpg" loading="lazy" alt="Mở thực đơn Blue Moon"></a></section>
 <section id="cafe"><div><small>02　/　Coffee</small><h2>Menu café</h2><p>Chạm vào ảnh để mở thực đơn. Trên điện thoại, dùng hai ngón tay để phóng to.</p><a class="btn" href="#coffee">Xem ảnh kích thước lớn ↗</a></div><a class="preview" href="#coffee"><img loading="lazy" src="menu-cafe-v8.webp" alt="Thực đơn đồ uống Blue Moon – The Garden of Flavors"></a></section>
 <section id="check-in"><div><small>THE ART OF CHECK-IN</small><h2>Cẩm nang<br><i>Check-in</i></h2><p>Ba góc chụp bên vịnh cho một buổi chiều ở Blue Moon. Bạn có thể hỏi nhân viên về dịch vụ thuê áo dài và hoa.</p></div><div>
 <details id="stairs" open><summary>01　Cầu thang</summary><p>Đứng trên chiếu nghỉ, xoay nhẹ vai và nhìn về phía biển. Nhờ người chụp đứng thấp hơn vài bậc, giữ máy dọc để đường tay vịn dẫn ánh nhìn về phía bạn.</p></details>
@@ -24,7 +24,9 @@ document.addEventListener('click',e=>{let a=e.target.closest('a');if(a||!nav.con
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeNav()});
 window.onhashchange=()=>reveal(location.hash);reveal(location.hash)
 </script>
-<style>dialog button,#jump,#jump input,#jump button{font:300 26px/1 Dongle,sans-serif}#jump input{width:72px}</style><dialog id="flipbook" aria-label="Menu nhà hàng"><div class="bar"><a id="fullmenu" target="_blank" rel="noopener">Ảnh gốc ↗</a><button type="button">Đóng ×</button></div>
+<style>dialog button,#jump,#jump input,#jump button{font:300 26px/1 Dongle,sans-serif}#jump input{width:72px}</style><dialog id="flipbook" aria-label="Menu nhà hàng"><div class="bar"><a id="heyLink" href="https://heyzine.com/flip-book/b012aa11b4.html" target="_blank" rel="noopener">Mở riêng ↗</a><a id="fullmenu" target="_blank" rel="noopener">Ảnh gốc ↗</a><button type="button">Đóng ×</button></div>
+<iframe id="hey" title="Thực đơn Blue Moon trên Heyzine" allow="fullscreen" allowfullscreen></iframe>
+<style>#flipbook:not(.local) :is(#panel,#jump,#fullmenu),#flipbook.local :is(#hey,#heyLink){display:none}#flipbook .bar{flex-wrap:wrap;font-size:24px}#flipbook .bar button{font-size:23px;padding:8px}#flipbook #hey{flex:1 1 0;width:100%;min-height:0;border:none}</style>
 <div id="panel"><img id="page" draggable="false" alt="Thực đơn Blue Moon"></div>
 <form id="jump"><button id="prev" type="button" aria-label="Trang trước">‹</button><input type="number" aria-label="Đến trang" id="number" inputmode="numeric" min="1" max="31" required> / 31 <button>Xem</button><button id="next" type="button" aria-label="Trang sau">›</button></form>
 <style>
@@ -72,17 +74,20 @@ panel.ontouchend=e=>{
  if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(start.clientY-t.clientY)*1.4)turn(current+Math.sign(dx))
  start=null
 }
-book.onkeydown=e=>{if(e.target!==num&&['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();turn(current+(e.key==='ArrowLeft'?-1:1))}}
+book.onkeydown=e=>{if(book.classList.contains('local')&&e.target!==num&&['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();turn(current+(e.key==='ArrowLeft'?-1:1))}}
+const swap=document.createElement('button')
+book.querySelector('.bar button').before(swap)
+swap.onclick=()=>{const local=book.classList.toggle('local');swap.textContent=local?'Về Heyzine':'Bản dự phòng';if(local)turn(current)}
 function route(){
  const target=location.hash==='#flipbook'?book:location.hash==='#wheel'?wheel:null
  for(const d of [book,wheel])if(d.open&&d!==target)d.close()
  if(!target||target.open)return
- if(target===book){turn(current)}
+ if(target===book){book.classList.remove('local');swap.textContent='Bản dự phòng';if(!q('hey').src)q('hey').src=q('heyLink').href}
  else {const f=wheel.querySelector('iframe');if(!f.src)f.src=document.querySelector('#external').href}
  target.showModal()
 }
 for(const d of [book,wheel]){
- d.querySelector('.bar button').onclick=()=>d.close()
+ d.querySelector('.bar button:last-child').onclick=()=>d.close()
  d.onclose=()=>{if(location.hash==='#'+d.id){const hash=d===book?'#menu':'#offers';history.replaceState(null,'',hash);document.querySelector(hash).scrollIntoView()}}
 }
 window.addEventListener('hashchange',route)
