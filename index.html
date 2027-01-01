@@ -15,7 +15,7 @@ if(!holidayNow&&self!==top&&!location.hash)location.replace("vong-quay.html")</s
 <style>nav .guide-paused,#check-in{display:none!important}#intro>img{height:auto;max-height:none;width:100%}@media(min-width:1021px){#intro article{padding:8vw 6vw 2.5vw;background:linear-gradient(transparent,rgba(6,36,56,.9))}#intro h1{font-size:min(6.2vw,125px);margin:0 0 1vw;line-height:1.1}}@media(max-width:1020px){#intro article{position:static;padding:24px 6vw 28px}}</style>
 <header id="intro"><img src="https://mktblmqn-alt.github.io/BlueMoonHalongVongquaymayman/blue-moon-port.webp?v=0e5f5eb" width="2048" height="1151" fetchpriority="high" onerror="this.onerror=null;this.src='port.webp'" alt="Dấu định vị Blue Moon tại tòa nhà vàng cuối cầu cảng, bên du thuyền và cầu Bãi Cháy"><article><small>Cảng tàu khách Quốc tế Hạ Long</small><h1>Blue Moon Hạ Long</h1><a href="#flipbook">Mở menu nhà hàng ↗</a><a href="#wheel">Vòng quay may mắn ↗</a></article></header>
 <section id="about"><div><small>Giới thiệu</small><h2>Góc nhìn 360°<br>giữa lòng di sản</h2><a href="#map">Đường đến Blue Moon ↗</a></div><div><p>Tọa lạc tại tòa nhà vàng cuối cầu cảng, <strong>Blue Moon là điểm đến độc bản với tầm nhìn Panorama 360° ôm trọn vịnh Hạ Long.</strong> Tổ hợp Nhà hàng – Café – Dịch vụ Check-in hội tụ tinh hoa ẩm thực, không gian thư giãn và những trải nghiệm khác biệt, trở thành một trong những tọa độ check-in hot nhất năm 2026 tại Quảng Ninh.</p></div></section>
-<section id="menu"><div><small>01　/　Restaurant</small><h2>Menu nhà hàng</h2><p>Lật từng trang để khám phá thực đơn Blue Moon.</p><a class="btn" href="#flipbook">Mở menu 31 trang</a>　<a href="https://www.facebook.com/BlueMoonHL/" target="_blank" rel="noopener">Đặt bàn ↗</a></div><a class="cover" href="#flipbook"><img src="pages/p-01.jpg" loading="lazy" alt="Mở thực đơn Blue Moon"></a></section>
+<section id="menu"><div><small>01　/　Restaurant</small><h2>Menu nhà hàng</h2><p>Lật từng trang để khám phá thực đơn Blue Moon.</p><a class="btn" href="#flipbook">Mở menu 31 trang</a>　<a href="https://www.facebook.com/BlueMoonHL/" target="_blank" rel="noopener">Đặt bàn ↗</a></div><a class="cover" href="#flipbook"><img src="pages/p-31.jpg" loading="lazy" alt="Mở thực đơn Blue Moon"></a></section>
 <section id="cafe"><div><small>02　/　Coffee</small><h2>Menu café</h2><p>Chạm vào ảnh để mở thực đơn. Trên điện thoại, dùng hai ngón tay để phóng to.</p><a class="btn" href="#coffee">Xem ảnh kích thước lớn ↗</a></div><a class="preview" href="#coffee"><img loading="lazy" src="menu-cafe-v8.webp" alt="Thực đơn đồ uống Blue Moon – The Garden of Flavors"></a></section>
 <section id="check-in"><div><small>THE ART OF CHECK-IN</small><h2>Cẩm nang<br><i>Check-in</i></h2><p>Ba góc chụp bên vịnh cho một buổi chiều ở Blue Moon. Bạn có thể hỏi nhân viên về dịch vụ thuê áo dài và hoa.</p></div><div>
 <details id="stairs" open><summary>01　Cầu thang</summary><p>Đứng trên chiếu nghỉ, xoay nhẹ vai và nhìn về phía biển. Nhờ người chụp đứng thấp hơn vài bậc, giữ máy dọc để đường tay vịn dẫn ánh nhìn về phía bạn.</p></details>
@@ -32,11 +32,10 @@ document.addEventListener('click',e=>{let a=e.target.closest('a');if(a||!nav.con
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeNav()});
 window.onhashchange=()=>reveal(location.hash);reveal(location.hash)
 </script>
-<style>dialog button,#jump,#jump input,#jump button{font:300 26px/1 Dongle,sans-serif}#jump input{width:72px}</style><dialog id="flipbook" aria-label="Menu nhà hàng"><div class="bar"><a id="heyLink" href="https://heyzine.com/flip-book/b012aa11b4.html" target="_blank" rel="noopener">Mở riêng ↗</a><a id="fullmenu" target="_blank" rel="noopener">Ảnh gốc ↗</a><button type="button">Đóng ×</button></div>
-<iframe id="hey" title="Thực đơn Blue Moon trên Heyzine" allow="fullscreen" allowfullscreen></iframe>
-<style>#flipbook:not(.local) :is(#panel,#jump,#fullmenu),#flipbook.local :is(#hey,#heyLink){display:none}#flipbook .bar{flex-wrap:wrap;font-size:24px}#flipbook .bar button{font-size:23px;padding:8px}#flipbook #hey{flex:1 1 0;width:100%;min-height:0;border:none}</style>
+<style>dialog button,#jump,#jump input,#jump button{font:300 26px/1 Dongle,sans-serif}#jump input{width:72px}</style><dialog id="flipbook" aria-label="Menu nhà hàng"><div class="bar"><select id="setJump" aria-label="Xem nhanh các set"><option value="">Xem nhanh set</option><option value="10">Bãi Cháy</option><option value="11">Hạ Long</option><option value="12">Quảng Ninh</option></select><a id="fullmenu" target="_blank" rel="noopener">Ảnh gốc ↗</a><button type="button">Đóng ×</button></div>
+<style>#flipbook .bar{font-size:22px;flex-wrap:wrap}#flipbook .bar button{font-size:22px;padding:8px;white-space:nowrap}#flipbook select{font:500 14px/1.3 Arial,sans-serif;padding:7px;max-width:44vw}#flipbook #fullmenu{color:#fff;font:14px Arial,sans-serif}#flipbook #jump{flex-wrap:wrap}#flipbook #page{max-width:none}#vatNote{margin:0;text-align:center;font:600 14px/1.45 Arial,sans-serif;color:#ffedcc;padding:6px 0 2px}</style>
 <div id="panel"><img id="page" draggable="false" alt="Thực đơn Blue Moon"></div>
-<form id="jump"><button id="prev" type="button" aria-label="Trang trước">‹</button><input type="number" aria-label="Đến trang" id="number" inputmode="numeric" min="1" max="31" required> / 31 <button>Xem</button><button id="next" type="button" aria-label="Trang sau">›</button></form>
+<p id="vatNote" hidden aria-live="polite">Giá chưa bao gồm 10% thuế VAT</p><form id="jump"><button id="prev" type="button" aria-label="Trang trước">‹</button><input type="number" aria-label="Đến trang" id="number" inputmode="numeric" min="1" max="31" required> / 31 <button>Xem</button><button id="next" type="button" aria-label="Trang sau">›</button></form>
 <style>
 #flipbook .bar,#flipbook #jump{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:8px 12px;flex:none}
 #flipbook #jump{justify-content:center;padding-bottom:max(8px,env(safe-area-inset-bottom))}
@@ -52,7 +51,8 @@ window.onhashchange=()=>reveal(location.hash);reveal(location.hash)
 
 const q=id=>document.getElementById(id), panel=q('panel'), page=q('page'), num=q('number')
 let current=1,start
-const url=n=>'pages/p-'+String(n).padStart(2,'0')+'.jpg'
+const originals=[0,31,2,3,4,5,6,8,7,0,0,0,0,0,20,21,23,10,11,15,14,12,16,13,18,17,19,0,0,0,28,31]
+const url=n=>(originals[n]?'pages/p-':'moon27-')+String(originals[n]||n).padStart(2,'0')+'.jpg'
 function turn(n){
  if(!Number.isInteger(n)||n<1||n>31)return
  const delta=Math.sign(n-current)
@@ -62,14 +62,17 @@ function turn(n){
  q('next').disabled=n===31
  panel.classList.remove('zoom')
  panel.scrollTo(0,0)
- q('fullmenu').href=page.src=url(n)
+ q('setJump').value=n>=10&&n<=12?String(n):''
+ q('vatNote').hidden=n<10||n>12
  page.alt='Thực đơn Blue Moon • Trang '+n+' / 31'
  page.onload=()=>{
  if(delta&&page.animate&&!matchMedia('(prefers-reduced-motion: reduce)').matches)
  page.animate([{transform:'perspective(1200px) rotateY('+(-delta*52)+'deg)',opacity:.4},{transform:'none',opacity:1}],{duration:340,easing:'ease-out'})
  if(n<31)new Image().src=url(n+1)
  }
+ q('fullmenu').href=page.src=url(n)
 }
+q('setJump').onchange=e=>{turn(+e.target.value||1);e.target.blur()}
 q('prev').onclick=()=>turn(current-1)
 q('next').onclick=()=>turn(current+1)
 q('jump').onsubmit=e=>{e.preventDefault();turn(num.valueAsNumber);num.blur()}
@@ -82,13 +85,13 @@ panel.ontouchend=e=>{
  if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(start.clientY-t.clientY)*1.4)turn(current+Math.sign(dx))
  start=null
 }
-book.onkeydown=e=>{if(book.classList.contains('local')&&e.target!==num&&['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();turn(current+(e.key==='ArrowLeft'?-1:1))}}
+book.onkeydown=e=>{if(book.classList.contains('local')&&e.target!==num&&e.target!==q('setJump')&&['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();turn(current+(e.key==='ArrowLeft'?-1:1))}}
 function route(){
  if(holidayNow&&location.hash==='#wheel'){history.replaceState(null,'','#membership');q('membership').scrollIntoView()}
  const target=location.hash==='#flipbook'?book:location.hash==='#wheel'?wheel:null
  for(const d of [book,wheel])if(d.open&&d!==target)d.close()
  if(!target||target.open)return
- if(target===book){book.classList.remove('local');if(!q('hey').src)q('hey').src=q('heyLink').href}
+ if(target===book){book.classList.add('local');turn(current)}
  else {const f=wheel.querySelector('iframe');if(!f.src)f.src=document.querySelector('#external').href}
  target.showModal()
 }
